@@ -1,306 +1,295 @@
 #include <iostream>
+using namespace std;
 
-struct bst{
+struct Node
+{
     int data;
-    bst* left = NULL;
-    bst* right = NULL;
+    Node *left;
+    Node *right;
 };
 
-bst* root = NULL;
+Node *root = NULL;
 
-// Activity 1
-void insert(int value) {
-    bst* curr = new bst;
-    curr->data = value;
+// Create Binary Tree
+Node* createTree()
+{
+    int value;
 
-    if (root == NULL) {
-        root = curr;
+    cout << "Enter data (-1 for no node): ";
+    cin >> value;
+
+    if (value == -1)
+    {
+        return NULL;
     }
-    else {
-        bst* p = root;
-        bst* q = NULL;
 
-        while (p != NULL) {
-            q = p;
+    Node *newNode = new Node;
 
-            if (value > p->data) {
-                p = p->right;
-            }
-            else {
-                p = p->left;
-            }
-        }
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
 
-        if (value > q->data) {
-            q->right = curr;
-        }
-        else {
-            q->left = curr;
-        }
-    }
+    cout << "Enter left child of " << value << endl;
+    newNode->left = createTree();
+
+    cout << "Enter right child of " << value << endl;
+    newNode->right = createTree();
+
+    return newNode;
 }
 
-//Activity 2
-//Inorder Traversal
-void Inorder(bst* root) {
-    if (root != NULL) {
-        Inorder(root->left);
-        std::cout << root->data << " ";
-        Inorder(root->right);
-    }
-}
+// Insert Node in BST
+Node* insert(Node *root, int value)
+{
+    if (root == NULL)
+    {
+        Node *newNode = new Node;
 
-//Activity 2
-//Preorder Traversal
-void Preorder(bst* root) {
-    if (root != NULL) {
-        std::cout << root->data << " ";
-        Preorder(root->left);
-        Preorder(root->right);
-    }
-}
+        newNode->data = value;
+        newNode->left = NULL;
+        newNode->right = NULL;
 
-//Activity 2
-//Postorder Traversal
-void Postorder(bst* root) {
-    if (root != NULL) {
-        Postorder(root->left);
-        Postorder(root->right);
-        std::cout << root->data << " ";
-    }
-}
-
-//Activity 3
-bst* recursive_insert(bst* root, int value) {
-    if (root == NULL) {
-        bst* curr = new bst;
-        curr->data = value;
-        return curr;
+        return newNode;
     }
 
-    if (value > root->data) {
-        root->right = recursive_insert(root->right, value);
+    if (value < root->data)
+    {
+        root->left = insert(root->left, value);
     }
-    else {
-        root->left = recursive_insert(root->left, value);
+    else if (value > root->data)
+    {
+        root->right = insert(root->right, value);
+    }
+    else
+    {
+        cout << "Duplicate value not allowed.\n";
     }
 
     return root;
 }
 
-//Activity 4
-bst* search(int key) {
-    bst* p = root;
-
-    while (p != NULL && p->data != key) {
-        if (key > p->data) {
-            p = p->right;
-        }
-        else {
-            p = p->left;
-        }
+// Search Node in BST
+void search(Node *root, int value)
+{
+    if (root == NULL)
+    {
+        cout << "Value not found.\n";
+        return;
     }
 
-    return p;
+    if (root->data == value)
+    {
+        cout << "Value found.\n";
+        cout << "Value is: "<< root->data;
+    }
+    else if (value < root->data)
+    {
+        search(root->left, value);
+    }
+    else
+    {
+        search(root->right, value);
+    }
 }
 
-//Activity 5
-//Find Minimum
-bst* min() {
-    bst* p = root;
+// Find Minimum Value Node
+Node* findMin(Node *root)
+{
+    while (root->left != NULL)
+    {
+        root = root->left;
+    }
 
-    if (p == NULL) {
+    return root;
+}
+
+// Find Maximum Value Node
+Node* findMax(Node *root)
+{
+    while (root->right != NULL)
+    {
+        root = root->right;
+    }
+
+    return root;
+}
+
+// Delete Node from BST
+Node* deleteNode(Node *root, int value)
+{
+    if (root == NULL)
+    {
+        cout << "Value not found.\n";
         return NULL;
     }
 
-    while (p->left != NULL) {
-        p = p->left;
+    if (value < root->data)
+    {
+        root->left = deleteNode(root->left, value);
     }
-
-    return p;
-}
-
-//Activity 5
-//Find Maximum
-bst* max() {
-    bst* p = root;
-
-    if (p == NULL) {
-        return NULL;
+    else if (value > root->data)
+    {
+        root->right = deleteNode(root->right, value);
     }
-
-    while (p->right != NULL) {
-        p = p->right;
-    }
-
-    return p;
-}
-
-//Activity 6
-//Count and Sum Nodes
-int count = 0;
-int add = 0;
-
-void sum(bst* s) {
-    if (s != NULL) {
-        count++;
-        add = add + s->data;
-
-        sum(s->left);
-        sum(s->right);
-    }
-}
-
-//Graded Lab Task 1
-//Preorder
-void PreorderRight(bst* root) {
-    if (root != NULL) {
-        std::cout << root->data << " ";
-        PreorderRight(root->right);
-        PreorderRight(root->left);
-    }
-}
-
-//Postorder
-void PostorderRight(bst* root) {
-    if (root != NULL) {
-        PostorderRight(root->right);
-        PostorderRight(root->left);
-        std::cout << root->data << " ";
-    }
-}
-
-//Inorder
-void InorderRight(bst* root) {
-    if (root != NULL) {
-        InorderRight(root->right);
-        std::cout << root->data << " ";
-        InorderRight(root->left);
-    }
-}
-
-// Graded Lab Task 2
-int leafCount = 0;
-
-void LeafNodes(bst* root) {
-    if (root != NULL) {
-        if (root->left == NULL && root->right == NULL) {
-            std::cout << root->data << " ";
-            leafCount++;
-        }
-
-        LeafNodes(root->left);
-        LeafNodes(root->right);
-    }
-}
-
-// Graded Lab Task 3
-bst* deleteNode(bst* root, int key) {
-    if (root == NULL) {
-        return root;
-    }
-
-    if (key < root->data) {
-        root->left = deleteNode(root->left, key);
-    }
-    else if (key > root->data) {
-        root->right = deleteNode(root->right, key);
-    }
-    else {
-        if (root->left == NULL && root->right == NULL) {
+    else
+    {
+        // Case 1: Node has no child
+        if (root->left == NULL && root->right == NULL)
+        {
+            delete root;
             return NULL;
         }
-        else if (root->left == NULL) {
-            return root->right;
-        }
-        else if (root->right == NULL) {
-            return root->left;
-        }
-        bst* p = root->right;
 
-        while (p->left != NULL) {
-            p = p->left;
+        // Case 2: Node has only right child
+        else if (root->left == NULL)
+        {
+            Node *temp = root->right;
+            delete root;
+            return temp;
         }
 
-        root->data = p->data;
+        // Case 2: Node has only left child
+        else if (root->right == NULL)
+        {
+            Node *temp = root->left;
+            delete root;
+            return temp;
+        }
 
-        root->right = deleteNode(root->right, p->data);
+        // Case 3: Node has two children
+        else
+        {
+            Node *temp = findMin(root->right);
+
+            root->data = temp->data;
+
+            root->right = deleteNode(root->right, temp->data);
+        }
     }
 
     return root;
 }
 
-int main() {
-    insert(50);
-    insert(30);
-    insert(70);
-    insert(20);
-    insert(40);
-    insert(60);
-    insert(80);
-
-    std::cout << "Inorder: ";
-    Inorder(root);
-
-    std::cout << "\nPreorder: ";
-    Preorder(root);
-
-    std::cout << "\nPostorder: ";
-    Postorder(root);
-
-    std::cout << "\n\nRight Priority Preorder (NRL): ";
-    PreorderRight(root);
-
-    std::cout << "\nRight Priority Postorder (RLN): ";
-    PostorderRight(root);
-
-    std::cout << "\nRight Priority Inorder (RNL): ";
-    InorderRight(root);
-
-    std::cout << "\n\nSearching 40: ";
-    if (search(40) != NULL) {
-        std::cout << "Value Found!";
+// Inorder Traversal
+void inorder(Node *root)
+{
+    if (root != NULL)
+    {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
     }
-    else {
-        std::cout << "Value Not Found!";
+}
+
+// Preorder Traversal
+void preorder(Node *root)
+{
+    if (root != NULL)
+    {
+        cout << root->data << " ";
+        preorder(root->left);
+        preorder(root->right);
     }
+}
 
-    std::cout << "\nMinimum Value: ";
-    if (min() != NULL) {
-        std::cout << min()->data;
+// Postorder Traversal
+void postorder(Node *root)
+{
+    if (root != NULL)
+    {
+        postorder(root->left);
+        postorder(root->right);
+        cout << root->data << " ";
     }
+}
 
-    std::cout << "\nMaximum Value: ";
-    if (max() != NULL) {
-        std::cout << max()->data;
-    }
+int main()
+{
+    int choice, value;
 
-    count = 0;
-    add = 0;
+    do
+    {
+        cout << "\n===== TREE OPERATIONS =====\n";
+        cout << "1. Create Binary Tree\n";
+        cout << "2. Insert Node in BST\n";
+        cout << "3. Search Node in BST\n";
+        cout << "4. Delete Node from BST\n";
+        cout << "5. Inorder Traversal\n";
+        cout << "6. Preorder Traversal\n";
+        cout << "7. Postorder Traversal\n";
+        cout << "8. Display All Traversals\n";
+        cout << "9. Exit\n";
 
-    sum(root);
+        cout << "Enter your choice: ";
+        cin >> choice;
 
-    std::cout << "\n\nTotal Nodes: " << count;
-    std::cout << "\nSum of Nodes: " << add;
+        switch (choice)
+        {
+            case 1:
+                root = createTree();
+                break;
 
-    std::cout << "\n\nLeaf Nodes: ";
-    leafCount = 0;
-    LeafNodes(root);
+            case 2:
+                cout << "Enter value: ";
+                cin >> value;
 
-    std::cout << "\nTotal Leaf Nodes: " << leafCount;
+                root = insert(root, value);
+                break;
 
-    std::cout << "\n\nDeleting Node 70...";
-    root = deleteNode(root, 70);
+            case 3:
+                cout << "Enter value to search: ";
+                cin >> value;
 
-    std::cout << "\nInorder After Deletion: ";
-    Inorder(root);
+                search(root, value);
+                break;
 
-    std::cout << "\n\nRecursive Insertion: ";
-    root = recursive_insert(root, 90);
+            case 4:
+                cout << "Enter value to delete: ";
+                cin >> value;
 
-    std::cout << "\nInorder After Recursive Insertion: ";
-    Inorder(root);
+                root = deleteNode(root, value);
+                break;
+
+            case 5:
+                cout << "Inorder: ";
+                inorder(root);
+                cout << endl;
+                break;
+
+            case 6:
+                cout << "Preorder: ";
+                preorder(root);
+                cout << endl;
+                break;
+
+            case 7:
+                cout << "Postorder: ";
+                postorder(root);
+                cout << endl;
+                break;
+
+            case 8:
+                cout << "Inorder: ";
+                inorder(root);
+
+                cout << "\nPreorder: ";
+                preorder(root);
+
+                cout << "\nPostorder: ";
+                postorder(root);
+
+                cout << endl;
+                break;
+
+            case 9:
+                cout << "Program ended.\n";
+                break;
+
+            default:
+                cout << "Invalid choice.\n";
+        }
+
+    } while (choice != 9);
 
     return 0;
 }
-
