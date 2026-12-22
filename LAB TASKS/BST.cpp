@@ -14,10 +14,10 @@ int count = 0;
 int add = 0;
 
 // Activity 1: Iterative Insertion
-void insert(int a)
+void insert(int value)
 {
     bst *curr = new bst;
-    curr->data = a;
+    curr->data = value;
 
     if (root == NULL)
     {
