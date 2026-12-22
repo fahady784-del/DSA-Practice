@@ -14,46 +14,34 @@ int count = 0;
 int add = 0;
 
 // Activity 1: Iterative Insertion
-void insert(int value)
-{
+void insert(int value){
     bst *curr = new bst;
     curr->data = value;
 
-    if (root == NULL)
-    {
+    if (root == NULL){
         root = curr;
     }
-    else
-    {
+    else{
         bst *p = root;
         bst *q = NULL;
 
-        while (p != NULL)
-        {
+        while (p != NULL){
             q = p;
 
-            if (curr->data > p->data)
-            {
+            if (curr->data > p->data){
                 p = p->right;
-            }
-            else if (curr->data < p->data)
-            {
+            }else if (curr->data < p->data){
                 p = p->left;
-            }
-            else
-            {
+            }else{
                 cout << "Duplicate value not allowed.\n";
                 delete curr;
                 return;
             }
         }
 
-        if (curr->data > q->data)
-        {
+        if (curr->data > q->data){
             q->right = curr;
-        }
-        else
-        {
+        }else{
             q->left = curr;
         }
     }
