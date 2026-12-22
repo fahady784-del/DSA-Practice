@@ -3,7 +3,7 @@ using namespace std;
 
 struct bst
 {
-    int id;
+    int data;
     bst *left = NULL;
     bst *right = NULL;
 };
@@ -17,7 +17,7 @@ int add = 0;
 void insert(int a)
 {
     bst *curr = new bst;
-    curr->id = a;
+    curr->data = a;
 
     if (root == NULL)
     {
@@ -32,11 +32,11 @@ void insert(int a)
         {
             q = p;
 
-            if (curr->id > p->id)
+            if (curr->data > p->data)
             {
                 p = p->right;
             }
-            else if (curr->id < p->id)
+            else if (curr->data < p->data)
             {
                 p = p->left;
             }
@@ -48,7 +48,7 @@ void insert(int a)
             }
         }
 
-        if (curr->id > q->id)
+        if (curr->data > q->data)
         {
             q->right = curr;
         }
@@ -65,7 +65,7 @@ void Inorder(bst *root)
     if (root != NULL)
     {
         Inorder(root->left);
-        cout << root->id << " ";
+        cout << root->data << " ";
         Inorder(root->right);
     }
 }
@@ -75,7 +75,7 @@ void Preorder(bst *root)
 {
     if (root != NULL)
     {
-        cout << root->id << " ";
+        cout << root->data << " ";
         Preorder(root->left);
         Preorder(root->right);
     }
@@ -88,7 +88,7 @@ void Postorder(bst *root)
     {
         Postorder(root->left);
         Postorder(root->right);
-        cout << root->id << " ";
+        cout << root->data << " ";
     }
 }
 
@@ -106,7 +106,7 @@ void recursive_insert(bst *r, bst *curr)
     }
     else
     {
-        if (r->id < curr->id)
+        if (r->data < curr->data)
         {
             if (r->right == NULL)
             {
@@ -117,7 +117,7 @@ void recursive_insert(bst *r, bst *curr)
                 recursive_insert(r->right, curr);
             }
         }
-        else if (r->id > curr->id)
+        else if (r->data > curr->data)
         {
             if (r->left == NULL)
             {
@@ -141,9 +141,9 @@ bst *search(int key)
 {
     bst *p = root;
 
-    while (p != NULL && p->id != key)
+    while (p != NULL && p->data != key)
     {
-        if (key > p->id)
+        if (key > p->data)
         {
             p = p->right;
         }
@@ -192,7 +192,7 @@ void sum(bst *s)
     if (s != NULL)
     {
         count = count + 1;
-        add = add + s->id;
+        add = add + s->data;
 
         sum(s->left);
         sum(s->right);
@@ -256,7 +256,7 @@ int main()
                 cin >> value;
 
                 bst *curr = new bst;
-                curr->id = value;
+                curr->data = value;
 
                 recursive_insert(root, curr);
                 break;
@@ -270,7 +270,7 @@ int main()
 
                 if (result != NULL)
                 {
-                    cout << "Value found: " << result->id << endl;
+                    cout << "Value found: " << result->data << endl;
                 }
                 else
                 {
@@ -283,7 +283,7 @@ int main()
 
                 if (result != NULL)
                 {
-                    cout << "Minimum value: " << result->id << endl;
+                    cout << "Minimum value: " << result->data << endl;
                 }
                 else
                 {
@@ -296,7 +296,7 @@ int main()
 
                 if (result != NULL)
                 {
-                    cout << "Maximum value: " << result->id << endl;
+                    cout << "Maximum value: " << result->data << endl;
                 }
                 else
                 {
