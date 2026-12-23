@@ -161,90 +161,90 @@ bst *search(int key)
 bst *min()
 {
     bst *p = root;
-    bst *p2 = NULL;
+    bst *q = NULL;
 
     while (p != NULL)
     {
-        p2 = p;
+        q = p;
         p = p->left;
     }
 
-    return p2;
+    return q;
 }
 
 // Activity 5: Find Maximum Value
 bst *max()
 {
     bst *p = root;
-    bst *p2 = NULL;
+    bst *q = NULL;
 
     while (p != NULL)
     {
-        p2 = p;
+        q = p;
         p = p->right;
     }
 
-    return p2;
+    return q;
 }
 
 // Activity 6: Count Nodes and Calculate Sum
-void sum(bst *s)
+void sum(bst *node)
 {
-    if (s != NULL)
+    if (node != NULL)
     {
         count = count + 1;
-        add = add + s->data;
+        add = add + node->data;
 
-        sum(s->left);
-        sum(s->right);
+        sum(node->left);
+        sum(node->right);
     }
 }
 
 // Activity 7: Delete Node from BST
-bst* deleteNode(bst *r, int key)
+bst* deleteNode(bst *curr, int key)
 {
-    if (r == NULL)
+    if (curr == NULL)
     {
         return NULL;
     }
 
-    if (key < r->data)
+    if (key < curr->data)
     {
-        r->left = deleteNode(r->left, key);
+        curr->left = deleteNode(curr->left, key);
     }
-    else if (key > r->data)
+    else if (key > curr->data)
     {
-        r->right = deleteNode(r->right, key);
+        curr->right = deleteNode(curr->right, key);
     }
     else
     {
         // Case 1: Node has no child
-        if (r->left == NULL && r->right == NULL)
+        if (curr->left == NULL && curr->right == NULL)
         {
-            delete r;
+            delete curr;
             return NULL;
         }
 
-        // Case 2: Node has only right child
-        else if (r->left == NULL)
+        // Case 2: Node has only curright child
+        else if (curr->left == NULL)
         {
-            bst *temp = r->right;
-            delete r;
+            bst *temp = curr->right;
+            delete curr;
             return temp;
         }
 
         // Case 2: Node has only left child
-        else if (r->right == NULL)
+        else if (curr->right == NULL)
         {
-            bst *temp = r->left;
-            delete r;
+            bst *temp = curr->left;
+            delete curr;
             return temp;
         }
 
         // Case 3: Node has two children
         else
         {
-            bst *temp = r->right;
+            bst *temp = curr->right;
 
             // Find minimum value in right subtree
             while (temp->left != NULL)
@@ -252,13 +252,13 @@ bst* deleteNode(bst *r, int key)
                 temp = temp->left;
             }
 
-            r->data = temp->data;
+            curr->data = temp->data;
 
-            r->right = deleteNode(r->right, temp->data);
+            curr->right = deleteNode(curr->right, temp->data);
         }
     }
 
-    return r;
+    return curr;
 }
 
 // Main Function
