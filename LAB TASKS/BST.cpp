@@ -1,3 +1,4 @@
+
 #include <iostream>
 using namespace std;
 
@@ -14,34 +15,46 @@ int count = 0;
 int add = 0;
 
 // Activity 1: Iterative Insertion
-void insert(int value){
+void insert(int value)
+{
     bst *curr = new bst;
     curr->data = value;
 
-    if (root == NULL){
+    if (root == NULL)
+    {
         root = curr;
     }
-    else{
+    else
+    {
         bst *p = root;
         bst *q = NULL;
 
-        while (p != NULL){
+        while (p != NULL)
+        {
             q = p;
 
-            if (curr->data > p->data){
+            if (curr->data > p->data)
+            {
                 p = p->right;
-            }else if (curr->data < p->data){
+            }
+            else if (curr->data < p->data)
+            {
                 p = p->left;
-            }else{
+            }
+            else
+            {
                 cout << "Duplicate value not allowed.\n";
                 delete curr;
                 return;
             }
         }
 
-        if (curr->data > q->data){
+        if (curr->data > q->data)
+        {
             q->right = curr;
-        }else{
+        }
+        else
+        {
             q->left = curr;
         }
     }
@@ -187,6 +200,68 @@ void sum(bst *s)
     }
 }
 
+// Activity 7: Delete Node from BST
+bst* deleteNode(bst *r, int key)
+{
+    if (r == NULL)
+    {
+        return NULL;
+    }
+
+    if (key < r->data)
+    {
+        r->left = deleteNode(r->left, key);
+    }
+    else if (key > r->data)
+    {
+        r->right = deleteNode(r->right, key);
+    }
+    else
+    {
+        // Case 1: Node has no child
+        if (r->left == NULL && r->right == NULL)
+        {
+            delete r;
+            return NULL;
+        }
+
+        // Case 2: Node has only right child
+        else if (r->left == NULL)
+        {
+            bst *temp = r->right;
+            delete r;
+            return temp;
+        }
+
+        // Case 2: Node has only left child
+        else if (r->right == NULL)
+        {
+            bst *temp = r->left;
+            delete r;
+            return temp;
+        }
+
+        // Case 3: Node has two children
+        else
+        {
+            bst *temp = r->right;
+
+            // Find minimum value in right subtree
+            while (temp->left != NULL)
+            {
+                temp = temp->left;
+            }
+
+            r->data = temp->data;
+
+            r->right = deleteNode(r->right, temp->data);
+        }
+    }
+
+    return r;
+}
+
+// Main Function
 int main()
 {
     int choice, value;
@@ -205,8 +280,9 @@ int main()
         cout << "7. Find Minimum\n";
         cout << "8. Find Maximum\n";
         cout << "9. Count Nodes and Sum\n";
-        cout << "10. Display All Traversals\n";
-        cout << "11. Exit\n";
+        cout << "10. Delete Node\n";
+        cout << "11. Display All Traversals\n";
+        cout << "12. Exit\n";
 
         cout << "Enter your choice: ";
         cin >> choice;
@@ -258,7 +334,8 @@ int main()
 
                 if (result != NULL)
                 {
-                    cout << "Value found: " << result->data << endl;
+                    cout << "Value found: "
+                         << result->data << endl;
                 }
                 else
                 {
@@ -271,7 +348,8 @@ int main()
 
                 if (result != NULL)
                 {
-                    cout << "Minimum value: " << result->data << endl;
+                    cout << "Minimum value: "
+                         << result->data << endl;
                 }
                 else
                 {
@@ -284,7 +362,8 @@ int main()
 
                 if (result != NULL)
                 {
-                    cout << "Maximum value: " << result->data << endl;
+                    cout << "Maximum value: "
+                         << result->data << endl;
                 }
                 else
                 {
@@ -303,6 +382,22 @@ int main()
                 break;
 
             case 10:
+                cout << "Enter value to delete: ";
+                cin >> value;
+
+                if (search(value) == NULL)
+                {
+                    cout << "Value not found.\n";
+                }
+                else
+                {
+                    root = deleteNode(root, value);
+
+                    cout << "Node deleted successfully.\n";
+                }
+                break;
+
+            case 11:
                 cout << "\nInorder: ";
                 Inorder(root);
 
@@ -315,7 +410,7 @@ int main()
                 cout << endl;
                 break;
 
-            case 11:
+            case 12:
                 cout << "Program ended.\n";
                 break;
 
@@ -323,7 +418,7 @@ int main()
                 cout << "Invalid choice.\n";
         }
 
-    } while (choice != 11);
+    } while (choice != 12);
 
     return 0;
 }
