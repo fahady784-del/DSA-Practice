@@ -108,7 +108,7 @@ Node* insert(Node *root, int value)
     }
 
     // Update Height
-    root->height = 1 + maxValue(getHeight(root->left),getHeight(root->right));
+    root->height = 1 + maxValue(getHeight(root->left), getHeight(root->right));
 
     // Get Balance Factor
     int balance = getBalance(root);
@@ -134,6 +134,106 @@ Node* insert(Node *root, int value)
 
     // RL Case
     if (balance < -1 && value < root->right->data)
+    {
+        root->right = rightRotate(root->right);
+        return leftRotate(root);
+    }
+
+    return root;
+}
+
+// Delete Node from AVL Tree
+Node* deleteNode(Node *root, int value)
+{
+    // Normal BST Deletion
+    if (root == NULL)
+    {
+        return root;
+    }
+
+    if (value < root->data)
+    {
+        root->left = deleteNode(root->left, value);
+    }
+    else if (value > root->data)
+    {
+        root->right = deleteNode(root->right, value);
+    }
+    else
+    {
+        // Case 1 and Case 2: Zero or One Child
+        if (root->left == NULL || root->right == NULL)
+        {
+            Node *temp;
+
+            if (root->left != NULL)
+            {
+                temp = root->left;
+            }
+            else
+            {
+                temp = root->right;
+            }
+
+            // No Child
+            if (temp == NULL)
+            {
+                delete root;
+                return NULL;
+            }
+            // One Child
+            else
+            {
+                Node *oldRoot = root;
+                root = temp;
+                delete oldRoot;
+            }
+        }
+
+        // Case 3: Two Children
+        else
+        {
+            Node *temp = root->right;
+
+            // Find Inorder Successor
+            while (temp->left != NULL)
+            {
+                temp = temp->left;
+            }
+
+            root->data = temp->data;
+
+            root->right = deleteNode(root->right, temp->data);
+        }
+    }
+
+    // Update Height
+    root->height = 1 + maxValue(getHeight(root->left), getHeight(root->right));
+
+    // Get Balance Factor
+    int balance = getBalance(root);
+
+    // LL Case
+    if (balance > 1 && getBalance(root->left) >= 0)
+    {
+        return rightRotate(root);
+    }
+
+    // LR Case
+    if (balance > 1 && getBalance(root->left) < 0)
+    {
+        root->left = leftRotate(root->left);
+        return rightRotate(root);
+    }
+
+    // RR Case
+    if (balance < -1 && getBalance(root->right) <= 0)
+    {
+        return leftRotate(root);
+    }
+
+    // RL Case
+    if (balance < -1 && getBalance(root->right) > 0)
     {
         root->right = rightRotate(root->right);
         return leftRotate(root);
@@ -197,11 +297,12 @@ int main()
     {
         cout << "\n===== AVL TREE =====\n";
         cout << "1. Insert Node\n";
-        cout << "2. Inorder Traversal\n";
-        cout << "3. Preorder Traversal\n";
-        cout << "4. Postorder Traversal\n";
-        cout << "5. Display Balance Factors\n";
-        cout << "6. Exit\n";
+        cout << "2. Delete Node\n";
+        cout << "3. Inorder Traversal\n";
+        cout << "4. Preorder Traversal\n";
+        cout << "5. Postorder Traversal\n";
+        cout << "6. Display Balance Factors\n";
+        cout << "7. Exit\n";
 
         cout << "Enter your choice: ";
         cin >> choice;
@@ -216,29 +317,37 @@ int main()
                 break;
 
             case 2:
+                cout << "Enter value to delete: ";
+                cin >> value;
+
+                root = deleteNode(root, value);
+                cout << "Deletion operation completed.\n";
+                break;
+
+            case 3:
                 cout << "Inorder: ";
                 inorder(root);
                 cout << endl;
                 break;
 
-            case 3:
+            case 4:
                 cout << "Preorder: ";
                 preorder(root);
                 cout << endl;
                 break;
 
-            case 4:
+            case 5:
                 cout << "Postorder: ";
                 postorder(root);
                 cout << endl;
                 break;
 
-            case 5:
+            case 6:
                 cout << "\nBalance Factors:\n";
                 displayBalance(root);
                 break;
 
-            case 6:
+            case 7:
                 cout << "Program ended.\n";
                 break;
 
@@ -246,7 +355,7 @@ int main()
                 cout << "Invalid choice.\n";
         }
 
-    } while (choice != 6);
+    } while (choice != 7);
 
     return 0;
 }
