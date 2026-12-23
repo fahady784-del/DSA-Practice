@@ -1,147 +1,115 @@
+
 #include <iostream>
 using namespace std;
 
-int heap[100];
-int size = 0;
+int H[50];
+int size = -1;
 
-// Swap Two Values
-void swapValues(int &a, int &b)
+// Return Parent Index
+int parent(int i)
 {
-    int temp = a;
-    a = b;
-    b = temp;
+    return (i - 1) / 2;
 }
 
-// Insert in Min Heap
-void insertMinHeap(int value)
+// Return Left Child Index
+int leftChild(int i)
 {
-    if (size == 100)
+    return (2 * i) + 1;
+}
+
+// Return Right Child Index
+int rightChild(int i)
+{
+    return (2 * i) + 2;
+}
+
+// Shift Up to Maintain Max Heap
+void shiftUp(int i)
+{
+    while (i > 0 && H[parent(i)] < H[i])
     {
-        cout << "Heap is full.\n";
-        return;
-    }
+        swap(H[parent(i)], H[i]);
 
-    size++;
-    int i = size;
-
-    heap[i] = value;
-
-    while (i > 1 && heap[i] < heap[i / 2])
-    {
-        swapValues(heap[i], heap[i / 2]);
-        i = i / 2;
+        i = parent(i);
     }
 }
 
 // Insert in Max Heap
-void insertMaxHeap(int value)
+void insert(int p)
 {
-    if (size == 100)
+    if (size == 49)
     {
         cout << "Heap is full.\n";
         return;
     }
 
-    size++;
-    int i = size;
+    size = size + 1;
 
-    heap[i] = value;
+    H[size] = p;
 
-    while (i > 1 && heap[i] > heap[i / 2])
+    // Shift Up to maintain heap property
+    shiftUp(size);
+}
+
+// Shift Down to Maintain Max Heap
+void shiftDown(int i)
+{
+    int maxIndex = i;
+
+    // Left Child
+    int l = leftChild(i);
+
+    if (l <= size && H[l] > H[maxIndex])
     {
-        swapValues(heap[i], heap[i / 2]);
-        i = i / 2;
+        maxIndex = l;
+    }
+
+    // Right Child
+    int r = rightChild(i);
+
+    if (r <= size && H[r] > H[maxIndex])
+    {
+        maxIndex = r;
+    }
+
+    // If i is not same as maxIndex
+    if (i != maxIndex)
+    {
+        swap(H[i], H[maxIndex]);
+
+        shiftDown(maxIndex);
     }
 }
 
-// Delete from Min Heap
-void deleteMinHeap()
+// Extract Maximum Element
+int extractMax()
 {
-    if (size == 0)
+    if (size == -1)
     {
         cout << "Heap is empty.\n";
-        return;
+        return -1;
     }
 
-    cout << "Deleted value: " << heap[1] << endl;
+    int result = H[0];
 
-    heap[1] = heap[size];
-    size--;
+    // Replace root with last element
+    H[0] = H[size];
 
-    int i = 1;
+    size = size - 1;
 
-    while (i * 2 <= size)
+    // Shift Down to maintain heap property
+    if (size >= 0)
     {
-        int smallest = i;
-        int left = i * 2;
-        int right = i * 2 + 1;
-
-        if (left <= size && heap[left] < heap[smallest])
-        {
-            smallest = left;
-        }
-
-        if (right <= size && heap[right] < heap[smallest])
-        {
-            smallest = right;
-        }
-
-        if (smallest == i)
-        {
-            break;
-        }
-
-        swapValues(heap[i], heap[smallest]);
-        i = smallest;
-    }
-}
-
-// Delete from Max Heap
-void deleteMaxHeap()
-{
-    if (size == 0)
-    {
-        cout << "Heap is empty.\n";
-        return;
+        shiftDown(0);
     }
 
-    cout << "Deleted value: " << heap[1] << endl;
-
-    heap[1] = heap[size];
-    size--;
-
-    int i = 1;
-
-    while (i * 2 <= size)
-    {
-        int largest = i;
-        int left = i * 2;
-        int right = i * 2 + 1;
-
-        if (left <= size && heap[left] > heap[largest])
-        {
-            largest = left;
-        }
-
-        if (right <= size && heap[right] > heap[largest])
-        {
-            largest = right;
-        }
-
-        if (largest == i)
-        {
-            break;
-        }
-
-        swapValues(heap[i], heap[largest]);
-        i = largest;
-    }
+    return result;
 }
 
 // Display Heap
-void displayHeap()
+void display()
 {
-    if (size == 0)
+    if (size == -1)
     {
         cout << "Heap is empty.\n";
         return;
@@ -149,27 +117,26 @@ void displayHeap()
 
     cout << "Heap elements: ";
 
-    for (int i = 1; i <= size; i++)
+    for (int i = 0; i <= size; i++)
     {
-        cout << heap[i] << " ";
+        cout << H[i] << " ";
     }
 
     cout << endl;
 }
 
+// Main Function
 int main()
 {
-    int choice, value, heapType = 0;
+    int choice, value;
 
     do
     {
-        cout << "\n===== HEAP TREE =====\n";
-        cout << "1. Select Min Heap\n";
-        cout << "2. Select Max Heap\n";
-        cout << "3. Insert Node\n";
-        cout << "4. Delete Root Node\n";
-        cout << "5. Display Heap\n";
-        cout << "6. Exit\n";
+        cout << "\n===== MAX HEAP PRIORITY QUEUE =====\n";
+        cout << "1. Insert Element\n";
+        cout << "2. Delete Maximum Element\n";
+        cout << "3. Display Heap\n";
+        cout << "4. Exit\n";
 
         cout << "Enter your choice: ";
         cin >> choice;
@@ -177,58 +144,29 @@ int main()
         switch (choice)
         {
             case 1:
-                heapType = 1;
-                size = 0;
-                cout << "Min Heap selected.\n";
+                cout << "Enter value: ";
+                cin >> value;
+
+                insert(value);
                 break;
 
             case 2:
-                heapType = 2;
-                size = 0;
-                cout << "Max Heap selected.\n";
+                if (size == -1)
+                {
+                    cout << "Heap is empty.\n";
+                }
+                else
+                {
+                    cout << "Deleted value: "
+                         << extractMax() << endl;
+                }
                 break;
 
             case 3:
-                if (heapType == 0)
-                {
-                    cout << "Select a heap first.\n";
-                }
-                else
-                {
-                    cout << "Enter value: ";
-                    cin >> value;
-
-                    if (heapType == 1)
-                    {
-                        insertMinHeap(value);
-                    }
-                    else
-                    {
-                        insertMaxHeap(value);
-                    }
-                }
+                display();
                 break;
 
             case 4:
-                if (heapType == 1)
-                {
-                    deleteMinHeap();
-                }
-                else if (heapType == 2)
-                {
-                    deleteMaxHeap();
-                }
-                else
-                {
-                    cout << "Select a heap first.\n";
-                }
-                break;
-
-            case 5:
-                displayHeap();
-                break;
-
-            case 6:
                 cout << "Program ended.\n";
                 break;
 
@@ -236,7 +174,7 @@ int main()
                 cout << "Invalid choice.\n";
         }
 
-    } while (choice != 6);
+    } while (choice != 4);
 
     return 0;
 }
