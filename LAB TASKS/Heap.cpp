@@ -23,6 +23,14 @@ int rightChild(int i)
     return (2 * i) + 2;
 }
 
+//Swap Function 
+void swapValues(int &a, int &b)
+{
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
 // Shift Up
 void shiftUp(int i)
 {
