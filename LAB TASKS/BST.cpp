@@ -225,7 +225,7 @@ bst* deleteNode(bst *curr, int key)
             return NULL;
         }
 
-        // Case 2: Node has only curright child
+        // Case 2: Node has only right child
         else if (curr->left == NULL)
         {
             bst *temp = curr->right;
