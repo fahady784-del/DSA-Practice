@@ -54,11 +54,9 @@ Node* rightRotate(Node *y)
     x->right = y;
     y->left = temp;
 
-    y->height = 1 + maxValue(getHeight(y->left),
-                             getHeight(y->right));
+    y->height = 1 + maxValue(getHeight(y->left), getHeight(y->right));
 
-    x->height = 1 + maxValue(getHeight(x->left),
-                             getHeight(x->right));
+    x->height = 1 + maxValue(getHeight(x->left), getHeight(x->right));
 
     return x;
 }
@@ -72,11 +70,9 @@ Node* leftRotate(Node *x)
     y->left = x;
     x->right = temp;
 
-    x->height = 1 + maxValue(getHeight(x->left),
-                             getHeight(x->right));
+    x->height = 1 + maxValue(getHeight(x->left), getHeight(x->right));
 
-    y->height = 1 + maxValue(getHeight(y->left),
-                             getHeight(y->right));
+    y->height = 1 + maxValue(getHeight(y->left), getHeight(y->right));
 
     return y;
 }
@@ -112,8 +108,7 @@ Node* insert(Node *root, int value)
     }
 
     // Update Height
-    root->height = 1 + maxValue(getHeight(root->left),
-                                getHeight(root->right));
+    root->height = 1 + maxValue(getHeight(root->left),getHeight(root->right));
 
     // Get Balance Factor
     int balance = getBalance(root);
