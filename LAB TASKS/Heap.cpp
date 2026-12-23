@@ -23,7 +23,7 @@ int rightChild(int i)
     return (2 * i) + 2;
 }
 
-// Shift Up to Maintain Max Heap
+// Shift Up
 void shiftUp(int i)
 {
     while (i > 0 && H[parent(i)] < H[i])
@@ -34,7 +34,7 @@ void shiftUp(int i)
     }
 }
 
-// Insert in Max Heap
+// Insert Element
 void insert(int p)
 {
     if (size == 49)
@@ -47,16 +47,14 @@ void insert(int p)
 
     H[size] = p;
 
-    // Shift Up to maintain heap property
     shiftUp(size);
 }
 
-// Shift Down to Maintain Max Heap
+// Shift Down
 void shiftDown(int i)
 {
     int maxIndex = i;
 
-    // Left Child
     int l = leftChild(i);
 
     if (l <= size && H[l] > H[maxIndex])
@@ -64,7 +62,6 @@ void shiftDown(int i)
         maxIndex = l;
     }
 
-    // Right Child
     int r = rightChild(i);
 
     if (r <= size && H[r] > H[maxIndex])
@@ -72,7 +69,6 @@ void shiftDown(int i)
         maxIndex = r;
     }
 
-    // If i is not same as maxIndex
     if (i != maxIndex)
     {
         swap(H[i], H[maxIndex]);
@@ -92,12 +88,10 @@ int extractMax()
 
     int result = H[0];
 
-    // Replace root with last element
     H[0] = H[size];
 
     size = size - 1;
 
-    // Shift Down to maintain heap property
     if (size >= 0)
     {
         shiftDown(0);
@@ -132,13 +126,13 @@ int main()
 
     do
     {
-        cout << "\n===== MAX HEAP PRIORITY QUEUE =====\n";
+        cout << "\n===== PRIORITY QUEUE =====\n";
         cout << "1. Insert Element\n";
         cout << "2. Delete Maximum Element\n";
         cout << "3. Display Heap\n";
         cout << "4. Exit\n";
 
-        cout << "Enter your choice: ";
+        cout << "Enter choice: ";
         cin >> choice;
 
         switch (choice)
@@ -157,7 +151,7 @@ int main()
                 }
                 else
                 {
-                    cout << "Deleted value: "
+                    cout << "Deleted element: "
                          << extractMax() << endl;
                 }
                 break;
